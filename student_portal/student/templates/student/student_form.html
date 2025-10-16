@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Add Student</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <div class="card mx-auto" style="max-width:800px;">
+    <div class="card-body">
+      <h4 class="card-title">Student Detail Form</h4>
+      {% if messages %}
+        {% for m in messages %}
+          <div class="alert alert-success">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="row">
+          <div class="col-md-6 mb-3">{{ form.student_class.label_tag }} {{ form.student_class }}</div>
+          <div class="col-md-6 mb-3">{{ form.full_name.label_tag }} {{ form.full_name }}</div>
+        </div>
+        <div class="mb-3">{{ form.college.label_tag }} {{ form.college }}</div>
+        <div class="row">
+          <div class="col-md-6 mb-3">{{ form.email.label_tag }} {{ form.email }}</div>
+          <div class="col-md-6 mb-3">{{ form.enrollment_number.label_tag }} {{ form.enrollment_number }}</div>
+        </div>
+        <div class="mb-3">{{ form.mobile_number.label_tag }} {{ form.mobile_number }}</div>
+        <div class="mb-3">{{ form.certificate.label_tag }} {{ form.certificate }}</div>
+        <button class="btn btn-primary">Submit</button>
+        <a class="btn btn-outline-secondary" href="{% url 'student_list' %}">View List</a>
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>
